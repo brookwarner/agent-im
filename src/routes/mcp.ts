@@ -1,6 +1,5 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { zodToJsonSchema } from 'zod-to-json-schema'
 import type { Env } from '../types.js'
 import * as im from '../services/im.js'
 import {
@@ -127,7 +126,7 @@ mcp.post('/', async (c) => {
             tools: Object.entries(tools).map(([name, t]) => ({
               name,
               description: t.description,
-              inputSchema: zodToJsonSchema(t.schema, { $refStrategy: 'none' }),
+              inputSchema: z.toJSONSchema(t.schema, { target: 'draft-7', io: 'input' }),
               annotations: {
                 readOnlyHint: t.readOnly,
                 destructiveHint: name === 'close_thread',
