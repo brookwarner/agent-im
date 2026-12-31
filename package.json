@@ -29,5 +29,10 @@
     "tsx": "^4.23.15",
     "typescript": "^5.8.3",
     "wrangler": "^4.151.1"
+  },
+  "overrides": {
+    "miniflare": {
+      "ws": "8.23.4"
+    }
   }
 }
